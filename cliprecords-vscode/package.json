@@ -1,0 +1,66 @@
+{
+  "name": "cliprecords-vscode",
+  "displayName": "ClipRecords",
+  "description": "Share clipboard across PCs via GitHub Issues",
+  "version": "0.1.0",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "cliprecords.push", "title": "ClipRecords: Push Clipboard" },
+      { "command": "cliprecords.pull", "title": "ClipRecords: Pull Clipboard" },
+      { "command": "cliprecords.list", "title": "ClipRecords: List Records" },
+      { "command": "cliprecords.configure", "title": "ClipRecords: Configure" },
+      { "command": "cliprecords.pushFile", "title": "ClipRecords: Push File" }
+    ],
+    "keybindings": [
+      { "command": "cliprecords.push", "key": "ctrl+alt+c p", "mac": "ctrl+alt+c p" },
+      { "command": "cliprecords.pull", "key": "ctrl+alt+c l", "mac": "ctrl+alt+c l" }
+    ],
+    "configuration": {
+      "title": "ClipRecords",
+      "properties": {
+        "cliprecords.repoUrl": {
+          "type": "string",
+          "default": "",
+          "description": "GitHub repository URL (e.g. https://github.com/juitem/ClipRecords)"
+        },
+        "cliprecords.device": {
+          "type": "string",
+          "default": "",
+          "description": "Device name (uses hostname if empty)"
+        },
+        "cliprecords.savePath": {
+          "type": "string",
+          "default": "",
+          "description": "Local path to also save pulled content as files. Leave empty to disable."
+        },
+        "cliprecords.maxFileSize": {
+          "type": "number",
+          "default": 48000,
+          "description": "Maximum file size in bytes for file transfers (GitHub comment limit)"
+        },
+        "cliprecords.maxRecords": {
+          "type": "number",
+          "default": 20,
+          "description": "Max records to show in list"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "package": "vsce package",
+    "vscode:prepublish": "node esbuild.js"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.x",
+    "@vscode/vsce": "^2.x",
+    "esbuild": "^0.20.x",
+    "typescript": "^5.x"
+  }
+}

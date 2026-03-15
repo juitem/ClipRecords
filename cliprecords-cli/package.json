@@ -1,0 +1,34 @@
+{
+  "name": "cliprecords-cli",
+  "version": "1.0.0",
+  "description": "GitHub Issues as clipboard storage - CLI tool",
+  "main": "dist/index.js",
+  "bin": {
+    "clipr": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "ts-node src/index.ts",
+    "lint": "tsc --noEmit"
+  },
+  "keywords": [
+    "clipboard",
+    "github",
+    "cli"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "chalk": "^4.1.2",
+    "commander": "^12.1.0",
+    "ora": "^5.4.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.5.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
