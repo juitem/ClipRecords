@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# CLI build output
+cliprecords-cli/dist/
+
+# VSCode Extension build output
+cliprecords-vscode/dist/
+cliprecords-vscode/*.vsix
+
+# TypeScript cache
+*.tsbuildinfo
+
+# Environment & secrets
+.env
+.env.local
+~/.cliprecords/
+
+# macOS
+.DS_Store
+
+# Editor
+.vscode/settings.json
+.idea/
